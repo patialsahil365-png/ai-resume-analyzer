@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Resume Analyzer</title>
+<meta name="description" content="Paste your resume and a job description to get a match score, missing keywords and tips.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Resume Analyzer</a>
+  <span class="top-note">Powered by Google Gemini</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Does your resume match the job?</h1>
+    <p>Paste both, and get a score, the keywords you are missing, and edits ranked by impact.</p>
+  </section>
+
+  <section class="inputs" aria-label="Inputs">
+    <div class="pane">
+      <div class="pane-head">
+        <label for="resume">Your resume</label>
+        <label class="file-btn">Upload PDF or TXT<input type="file" id="file" accept=".pdf,.txt,application/pdf,text/plain" hidden></label>
+      </div>
+      <textarea id="resume" placeholder="Paste your resume text here, or upload a PDF."></textarea>
+      <div class="count" id="resumeCount">0 characters</div>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><label for="jd">Job description</label></div>
+      <textarea id="jd" placeholder="Paste the full job posting here."></textarea>
+      <div class="count" id="jdCount">0 characters</div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="analyze" class="primary">Analyze match</button>
+    <button id="sample" class="ghost">Load sample</button>
+    <button id="clear" class="ghost">Clear</button>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="results" class="results" hidden aria-label="Results">
+    <div class="score-row">
+      <div class="ring" aria-label="Match score">
+        <svg viewBox="0 0 120 120" width="150" height="150">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="ring-text"><strong id="scoreNum">0</strong><span>out of 100</span></div>
+      </div>
+      <div class="score-copy">
+        <h2 id="label"></h2>
+        <p id="summary"></p>
+        <button id="copy" class="ghost small">Copy report</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Score breakdown</h3>
+      <div id="bars" class="bars"></div>
+      <p class="fine">Overall score = skills 40% + experience 30% + keywords 20% + education 10%.</p>
+    </div>
+
+    <div class="block two">
+      <div><h3>Keywords you have</h3><div id="matched" class="chips"></div></div>
+      <div><h3>Keywords to add</h3><div id="missing" class="chips"></div></div>
+    </div>
+
+    <div class="block two">
+      <div><h3>Strengths</h3><ul id="strengths" class="plain"></ul></div>
+      <div><h3>Gaps</h3><ul id="gaps" class="plain"></ul></div>
+    </div>
+
+    <div class="block"><h3>Tips to improve</h3><ul id="tips" class="tips"></ul></div>
+    <div class="block"><h3>Bullet rewrites</h3><div id="rewrites"></div></div>
+  </section>
+</main>
+
+<footer>
+  <span>AI Resume Analyzer · GenAI project by Sahil Patial</span>
+  <span>Scores are guidance, not a hiring decision. Your text is sent to the AI service for analysis only.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
